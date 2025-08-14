@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ngmindex — CS Slang Sentiment</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #FF4500 0%, #FF6B35 50%, #FFFFFF 100%);
+    }
+    .reddit-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #DAE0E6;
+    }
+    .reddit-button {
+      background: #FF4500;
+      color: white;
+    }
+    .reddit-button:hover {
+      background: #E63E00;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-gray-800">
+  <div class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+    <header class="text-center mb-8 lg:mb-12 text-white">
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-2 lg:mb-4 drop-shadow-lg">ngmindex</h1>
+      <p class="text-lg sm:text-xl lg:text-2xl opacity-90">Live CS slang usage and sentiment from Reddit</p>
+    </header>
+    
+    <section class="flex flex-col sm:flex-row gap-4 mb-6 lg:mb-8 justify-center items-center flex-wrap">
+      <div class="flex items-center gap-2 reddit-card backdrop-blur-sm px-4 py-2 rounded-lg shadow-lg">
+        <label for="timeWindow" class="font-medium text-gray-700">Time Window:</label>
+        <select id="timeWindow" class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent bg-white">
+          <option value="30m">30 minutes</option>
+          <option value="1h" selected>1 hour</option>
+          <option value="6h">6 hours</option>
+          <option value="12h">12 hours</option>
+          <option value="1d">1 day</option>
+          <option value="1w">1 week</option>
+          <option value="1m">1 month</option>
+          <option value="all">All time</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-2 reddit-card backdrop-blur-sm px-4 py-2 rounded-lg shadow-lg">
+        <button onclick="refreshData()" type="button" class="reddit-button px-4 py-2 font-medium rounded-md transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-orange-400">
+          Refresh Now
+        </button>
+      </div>
+      <div class="flex items-center gap-2 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-lg shadow-lg">
+        <label for="autoRefresh" class="font-medium text-gray-700">Auto-refresh:</label>
+        <input type="checkbox" id="autoRefresh" checked class="w-4 h-4 text-purple-600 bg-gray-100 border-gray-300 rounded focus:ring-purple-500">
+      </div>
+    </section>
+    
+    <div id="status" class="text-center text-white mb-6 text-sm font-medium drop-shadow-md bg-black bg-opacity-20 rounded-lg py-2 px-4 mx-auto max-w-md backdrop-blur-sm">Loading data...</div>
+    
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-8">
+      <div class="reddit-card rounded-xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
+        <h2 class="text-xl font-semibold mb-4 text-gray-800 text-center border-b-2 border-orange-200 pb-3">Top Terms by Usage</h2>
+        <div class="h-80 flex items-center justify-center">
+          <canvas id="topTermsChart" aria-label="Bar chart showing usage count of top CS slang terms" class="max-h-full w-full"></canvas>
+        </div>
+      </div>
+      <div class="reddit-card rounded-xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
+        <h2 class="text-xl font-semibold mb-4 text-gray-800 text-center border-b-2 border-blue-200 pb-3">Sentiment Distribution</h2>
+        <div class="h-80 flex items-center justify-center">
+          <canvas id="sentimentChart" aria-label="Bar chart showing sentiment scores for CS slang terms" class="max-h-full w-full"></canvas>
+        </div>
+      </div>
+    </section>
+    
+    <section id="stats" aria-label="Statistics dashboard" class="grid grid-cols-2 md:grid-cols-4 gap-4 lg:gap-6">
+      <!-- Stats will be populated by JavaScript -->
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+tracked_terms:
+  - cooked
+  - ai
+  - startup
+  - screening
+  - oa
+  - onsites
+  - leetcode
+  - tc
+  - wlb
+  - ghosted
+
+positive_lexicon: [
+  offer, hired, accepted, promotion, raise, bonus,
+  "good wlb", "great wlb", "amazing wlb", "decent wlb", "solid wlb",
+  flexible, remote, hybrid,
+  win, blessed, success, nailed, crushed, passed, cleared,
+  dream, faang, unicorn, startup, growth, opportunity,
+  love, awesome, amazing, great, excellent, perfect, happy, excited
+]
+
+negative_lexicon: [
+  rng, cooked, rejected, ghosted, fired, laid, layoffs, unemployed,
+  "bad wlb", "no wlb", "terrible wlb", "awful wlb", "zero wlb",
+  overworked, burnout, toxic, micromanaged,
+  mid, failed, bombed, choked, struggled, stuck, impossible,
+  "no response", "never heard back", lowball, underpaid, exploited,
+  hate, awful, terrible, worst, frustrated, stressed, depressed, hopeless
+]
